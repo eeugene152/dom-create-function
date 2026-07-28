@@ -7,6 +7,27 @@
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
+
+  <!-- Table template -->
+  <template id="table">
+      <form name="table" class="table" style="--columns: 1fr 1fr 1fr 1fr" role="table" aria-label="Data table">
+          <!-- Header row -->
+          <!-- Filter row -->
+          <!-- Table content -->
+          <div class="table-content" data-name="rows" role="rowgroup">
+              <!-- Rows will be inserted here -->
+          </div>
+      </form>
+  </template>
+  <!-- Row template -->
+  <template id="row">
+      <div class="table-row" role="row">
+          <div class="table-column" data-name="date" role="cell"></div>
+          <div class="table-column" data-name="customer" role="cell"></div>
+          <div class="table-column" data-name="seller" role="cell"></div>
+          <div class="table-column" data-name="total" role="cell"></div>
+      </div>
+  </template>
   
   <script type="module" src="index.js"></script>
 </body>

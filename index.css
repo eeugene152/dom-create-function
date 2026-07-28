@@ -24,3 +24,46 @@
 .button:hover {
   background-color: #0056b3;
 }
+
+/* табличка */
+.custom-table {
+    border-collapse: collapse; /* Убирает двойные рамки */
+    margin: 20px 0;
+    font-family: sans-serif;
+    min-width: 400px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.custom-table th, 
+.custom-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border: 1px solid #dddddd;
+}
+
+.custom-table th {
+    background-color: #009879;
+    color: #ffffff;
+}
+
+/* Красим четные строки в легкий серый цвет (эффект зебры) */
+.custom-table tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+.table {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.table-column {
+    display: flex;
+    align-items: center;
+}

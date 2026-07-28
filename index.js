@@ -1,6 +1,7 @@
 // создание элементов
 import {create} from "./utils.js";
-import { CardComponent, ButtonComponent } from "./f-components.js";
+import { CardComponent, ButtonComponent, TableComponent } from "./f-components.js";
+import { initTable } from "./z-code.js";
 
 
 //*** ПРОВЕРКА СОЗДАНИЕ ЭЛЕМНЕТОВ */
@@ -21,3 +22,45 @@ const myCard = create(
 
 document.body.appendChild(myCard);
 
+/** создаем табличку. данные: */
+const teamData = [
+    { id: 1, name: 'Олег', role: 'Разработчик' },
+    { id: 2, name: 'Анна', role: 'Дизайнер' },
+    { id: 3, name: 'Иван', role: 'Тестировщик' }
+];
+
+const myTable = create(TableComponent, { data: teamData });
+document.body.appendChild(myTable);
+
+// Создаем таблицу по шаблону таблицы (обычный контейнер + шаблон строки)
+const salesData = [
+    { date: '2026-07-28', customer: 'ООО Вектор', seller: 'Олег', total: '15 000 ₽' },
+    { date: '2026-07-27', customer: 'ИП Иванов', seller: 'Анна', total: '42 000 ₽' },
+    { date: '2026-07-26', customer: 'АО Ромашка', seller: 'Иван', total: '8 500 ₽' }
+];
+
+// создаем таблицу
+const tableTemplate = document.getElementById('table').content;
+const cloneTable = tableTemplate.cloneNode(true)
+const finTable = cloneTable.firstElementChild;
+document.body.appendChild(finTable)
+
+
+//Находим в уже вставленной таблице контейнер для строк
+// ищем по data-атрибуту, который зашит в шаблоне: data-name="rows"
+const rowsContainer = finTable.querySelector('[data-name="rows"]');
+// Получаем доступ к самому шаблону строки в HTML
+const rowTemplate = document.getElementById('row').content;
+// пробегаем циклом по нашим данным
+salesData.forEach(item => {
+    // Клонируем шаблон строки - в памяти создается кусочек DocumentFragment
+    const cloneRow = rowTemplate.cloneNode(true);
+    // Находим ячейки ВНУТРИ КЛОНА строки по их data-name и наполняем текстом
+    cloneRow.querySelector('[data-name="date"]').textContent = item.date;
+    cloneRow.querySelector('[data-name="customer"]').textContent = item.customer;
+    cloneRow.querySelector('[data-name="seller"]').textContent = item.seller;
+    cloneRow.querySelector('[data-name="total"]').textContent = item.total;
+    
+    // Вставляем готовую живую строку в контейнер таблицы
+    rowsContainer.appendChild(cloneRow);
+});
