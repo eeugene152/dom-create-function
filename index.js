@@ -61,12 +61,18 @@ const rowTemplate = document.getElementById('row').content;
 salesData.forEach(item => {
     // Клонируем шаблон строки - в памяти создается кусочек DocumentFragment
     const cloneRow = rowTemplate.cloneNode(true);
-    // Находим ячейки ВНУТРИ КЛОНА строки по их data-name и наполняем текстом
-    cloneRow.querySelector('[data-name="date"]').textContent = item.date;
-    cloneRow.querySelector('[data-name="customer"]').textContent = item.customer;
-    cloneRow.querySelector('[data-name="seller"]').textContent = item.seller;
-    cloneRow.querySelector('[data-name="total"]').textContent = item.total;
-    
+    // находим ВСЕ элементы-ячейки по атрибуту data-name
+    const cells = cloneRow.querySelectorAll('[data-name]');
+    // загоняем их в цикл 
+    cells.forEach(cell => {
+        // достаем имя атрибута (через спец - dataset) и сравниваем его с item
+        const fieldname = cell.dataset.name;
+        // используем динамический ключ - true/false
+        if (item[fieldname] !== undefined) {
+            cell.textContent = item[fieldname];
+        }
+    })
+   
     // Вставляем готовую живую строку в контейнер таблицы
     rowsContainer.appendChild(cloneRow);
 });
