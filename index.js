@@ -20,9 +20,11 @@ const myCard = create(
     )
 );
 
-document.body.appendChild(myCard);
+// находим точку монтрирования и вставляем карточку туда (вместо вставки просто в body)
+// document.body.appendChild(myCard);
+document.getElementById('card-root').appendChild(myCard)
 
-/** создаем табличку. данные: */
+/** создаем табличку - чистым JS. данные: ***************/
 const teamData = [
     { id: 1, name: 'Олег', role: 'Разработчик' },
     { id: 2, name: 'Анна', role: 'Дизайнер' },
@@ -30,7 +32,9 @@ const teamData = [
 ];
 
 const myTable = create(TableComponent, { data: teamData });
-document.body.appendChild(myTable);
+// находим точку монтрирования и вставляем табличку туда (вместо вставки просто в body)
+// document.body.appendChild(myTable);
+document.getElementById('table-pure-root').appendChild(myTable)
 
 // Создаем таблицу по шаблону таблицы (обычный контейнер + шаблон строки)
 const salesData = [
@@ -40,10 +44,12 @@ const salesData = [
 ];
 
 // создаем таблицу
-const tableTemplate = document.getElementById('table').content;
+const tableTemplate = document.getElementById('table').content; // по id находим шаблон
 const cloneTable = tableTemplate.cloneNode(true)
 const finTable = cloneTable.firstElementChild;
-document.body.appendChild(finTable)
+// находим точку монтрирования и вставляем табличку туда (вместо вставки просто в body)
+// document.body.appendChild(finTable)
+document.getElementById('table-template-root').appendChild(finTable)
 
 
 //Находим в уже вставленной таблице контейнер для строк

@@ -51,10 +51,13 @@
     background-color: #f3f3f3;
 }
 
+
+/* разблюдовка второй таблицы по шаблону */
 .table {
     display: flex;
     flex-direction: column;
     width: 100%;
+    background-color: aqua;
 }
 
 .table-row {
@@ -67,3 +70,14 @@
     display: flex;
     align-items: center;
 }
+
+/* блоки текста обычного в html */
+.std-block-in-html {
+    margin-block-end: 40px;
+}
+
+.std-block-in-html:nth-of-type(n+2) {
+    margin-block-start: 40px;
+    border-top: solid 2px #000;
+}
+
