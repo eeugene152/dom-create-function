@@ -56,19 +56,33 @@
 .table {
     display: flex;
     flex-direction: column;
-    width: 100%;
+    width: 60vw;
     background-color: aqua;
 }
 
 .table-row {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid blue;
+    border-inline: solid 2px green;
 }
 
+
 .table-column {
-    display: flex;
-    align-items: center;
+    text-align: center;
+    border-inline: solid 2px green;
+}
+
+.table-row:not(:first-child) .table-column:nth-child(2) {
+    text-align: left;
+}
+
+.table-row:first-child {
+    text-transform: capitalize;
+    text-align: center;
+    color: blue;
+    font-weight: 700;
+    font-size: 1.2;
 }
 
 /* блоки текста обычного в html */

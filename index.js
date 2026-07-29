@@ -58,8 +58,18 @@ const rowsContainer = finTable.querySelector('[data-name="rows"]');
 // Получаем доступ к самому шаблону строки в HTML
 const rowTemplate = document.getElementById('row').content;
 // пробегаем циклом по нашим данным
+let counter = 0;
 salesData.forEach(item => {
     // Клонируем шаблон строки - в памяти создается кусочек DocumentFragment
+    if (counter == 0) {
+        const cloneHeadRow = rowTemplate.cloneNode(true);
+        const cellsHead = cloneHeadRow.querySelectorAll('[data-name]');
+        cellsHead.forEach(cellHead => {
+            const headName = cellHead.dataset.name;
+            cellHead.textContent = headName;
+        })
+        rowsContainer.appendChild(cloneHeadRow);
+    }
     const cloneRow = rowTemplate.cloneNode(true);
     // находим ВСЕ элементы-ячейки по атрибуту data-name
     const cells = cloneRow.querySelectorAll('[data-name]');
@@ -72,7 +82,7 @@ salesData.forEach(item => {
             cell.textContent = item[fieldname];
         }
     })
-   
+    counter++
     // Вставляем готовую живую строку в контейнер таблицы
     rowsContainer.appendChild(cloneRow);
 });
